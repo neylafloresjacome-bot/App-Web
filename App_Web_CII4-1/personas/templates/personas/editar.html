@@ -1,0 +1,20 @@
+ {% extends "personas/base.html" %}
+
+{% block titulo %} Editar Persona {% endblock %}
+
+{% block contenido %}
+
+<div class="container fs-5" >
+        <p class="text-center text-decoration-underline fs-1">Edicion de Persona</p>
+
+        <p><a href="{% url 'inicio' %}" class="btn btn-outline-dark">Regresar a Inicio Dinamico</a></p>
+
+        <form method="POST" class="fs-5">
+            <table>
+                {{formaPersona}}
+            </table>
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-dark col-2 mt-4">Enviar</button>
+        </form>
+</div>
+{% endblock %}

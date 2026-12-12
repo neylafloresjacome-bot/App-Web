@@ -1,0 +1,21 @@
+ {% extends "personas/base.html" %}
+
+{% block titulo %} Nuevo Domicilio {% endblock %}
+
+{% block contenido %}
+
+<div class="container fs-5" >
+        <h1 class="text-center text-decoration-underline">Ingreso de Nueva Domicilio</h1>
+
+        <p><a href="{% url 'inicioD' %}" class="btn btn-outline-dark">Regresar a inicio</a></p>
+        <p><a href="{% url 'inicio' %}" class="btn btn-outline-dark">Regresar a Inicio Dinamico</a></p>
+
+        <form method="POST" class="mt-5">
+            <table>
+                {{formaDomicilio}}
+            </table>
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-dark mt-4">Enviar</button>
+        </form>
+</div>
+{% endblock %}
